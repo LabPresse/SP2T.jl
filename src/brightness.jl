@@ -16,7 +16,8 @@ end
 
 The constructor for `Brightness`. By default, `priorparams = (1, 1)`, `fixed = false`, and `proposalparams = (10, 1)`.
 
-`proposalparams` is the Beta(a, b) of the multiplicative random walk (`mrw_propose`: `x·ε` or `x/ε` with `ε ~ Beta(a, b)`), so the proposal step size is set by how close ε sits to 1. The default Beta(10, 1) (median ε ≈ 0.93) takes ~±10% steps. The transposed Beta(1, 10) (median ε ≈ 0.07) proposes ~10× jumps, which any dataset that constrains the brightness to a few percent rejects essentially always — the value then silently never leaves its guess, indistinguishable from `fixed = true`.
+`proposalparams` is the Beta(a, b) of the multiplicative random walk (`mrw_propose`: `x·ε` or `x/ε` with `ε ~ Beta(a, b)`), 
+so the proposal step size is set by how close ε sits to 1. The default Beta(10, 1) (median ε ≈ 0.93) takes ~±10% steps. 
 """
 Brightness{T}(;
     guess::Real,
